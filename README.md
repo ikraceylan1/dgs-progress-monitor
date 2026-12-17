@@ -1,37 +1,27 @@
-#  DGS Takip Sistemi (Masaüstü Uygulaması)
+# DGS Takip Sistemi
 
-Dikey Geçiş Sınavı (DGS) hazırlık sürecini daha verimli, planlı ve düzenli bir şekilde yönetmek amacıyla geliştirilmiş, Windows tabanlı bir masaüstü takip uygulamasıdır.
+DGS’ye hazırlanırken bir konudan kaç soru çözdüğümü ve bunun deneme netlerime nasıl yansıdığını aynı yerde görmek istedim. Bu yüzden günlük çalışma kayıtlarıyla deneme sonuçlarını tek bir Windows uygulamasında topladım.
 
-Bu proje; adayların çalışma performanslarını analiz etmelerini, eksiklerini görmelerini ve sınav gününe kadar olan süreci tek bir panelden takip etmelerini sağlar.
+## İlk deneme
 
-##  Öne Çıkan Özellikler (Ne İşe Yarar?)
+1. Günlük çalışma ekranından bir ders ve konu seçip çözdüğünüz soru sayısını kaydedin.
+2. Deneme ekranında doğru ve yanlış sayılarını girin.
+3. İstatistik ekranında çalışma ve deneme grafiklerini inceleyin. Hedef ekranından sınava kalan süreyi takip edebilirsiniz.
 
-Uygulama, bir DGS adayının ihtiyaç duyabileceği temel takip mekanizmalarını tek bir çatıda toplar:
+ÖBP ve netlerle hesaplanan puanlar yaklaşık değerlerdir. Resmî sınav sonuçlarıyla farklılık gösterebilir.
 
-- **Soru ve Konu Takip Paneli:** Matematik, Geometri ve Türkçe derslerine ait konuların ilerleme durumunu kaydeder. Hangi konudan kaç soru çözüldüğünü listeler.
-- **Deneme Sınavı Analizi:** Çözülen DGS denemelerinin netlerini (Doğru/Yanlış sayılarını) hafızada tutarak adayın gelişimini izlemesini sağlar.
-- **DGS Puan Hesaplama:** Önlisans Başarı Puanı (ÖBP) ve deneme netlerini kullanarak DGS Sayısal, Sözel ve Eşit Ağırlık puanlarını yaklaşık olarak hesaplar.
-- **Sayaç ve Geri Sayım:** Sınava kaç gün kaldığını gösteren dinamik bir geri sayım aracı içerir.
+## Windows'ta çalıştırma
 
-##  Teknik Detaylar ve Kullanılan Teknolojiler
+Uygulama C# ve Windows Forms ile yazıldı. Windows'ta .NET 10 SDK kuruluysa proje klasöründe PowerShell açıp şu komutu çalıştırın.
 
-Projenin geliştirilmesinde aşağıdaki teknolojiler ve yöntemler kullanılmıştır:
+```powershell
+dotnet run --project "DgsTakipSistemi(DGSTS).csproj"
+```
 
-- **Geliştirme Ortamı:** Visual Studio
-- **Programlama Dili:** C#
-- **Arayüz Teknolojisi:** .NET Windows Forms (Kullanıcı dostu ve sade bir yönetim paneli tasarımı)
-- **Veri Saklama Yöntemi:** Dosya Tabanlı Depolama (Kullanıcının girdiği deneme sonuçları ve konu verileri, yerel metin dosyalarında (`.txt`) güvenli ve hızlı bir şekilde saklanır ve okunur).
+İlk çalıştırmada grafikler için kullanılan `WinForms.DataVisualization` paketi NuGet üzerinden indirilir. Visual Studio kullanıyorsanız .NET 10 ve Windows masaüstü geliştirme desteğiyle proje dosyasını açabilirsiniz.
 
-##  Proje Yapısı ve Ekranlar
+## Kayıtlar
 
-Uygulama, nesne yönelimli programlama (OOP) prensiplerine uygun olarak modüler form yapısıyla tasarlanmıştır:
+[FileHelper.cs](Helpers/FileHelper.cs) çalışma, deneme ve hedef kayıtlarını uygulamanın çalıştığı klasördeki `Data` dizininde tutuyor. Başka bir bilgisayara geçerken bu dizini de kopyalayın. Derleme klasörünü temizlemeden önce kayıtlarınızı yedekleyin.
 
-- **Ana Ekran Formu:** Karşılama ekranı 
-- **Günlük Çalışma Formu:** Ders içeriklerinin ve soru sayılarının yönetildiği alan.
-- **Deneme Analiz Formu:** Geçmiş deneme sonuçlarının listelendiği arayüz ve ÖBP tabanlı puan simülasyonunu yapan hesaplama motoru.
-- **İstatistik Formu:** Deneme ve çalışmalarınızı grafikler şeklinde görebildiğiniz bir form.
-- **Hedef Formu:**  Geri sayım sayacının ve genel hedef durumun belirlendiği ekran.
- 
-
----
-*Not: Bu uygulama; dosya yönetimi (I/O işlemleri), formlar arası veri aktarımı ve Windows Forms arayüz tasarım pratiklerini gerçek bir probleme çözüm üreterek pekiştirmek amacıyla geliştirilmiştir.*
+[Proje sunumu](Sunum/) · [Deneme ekranı](FormDeneme.cs) · [Grafikler](FormIstatistik.cs)
